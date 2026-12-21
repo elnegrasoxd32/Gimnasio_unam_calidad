@@ -80,7 +80,7 @@ const obtenerTodasAsistencias = async (filtroEstudiante = '', filtroFecha = '') 
   const params = [];
   let paramIndex = 1;
 
-  if (false && filtroEstudiante) {
+  if (filtroEstudiante) {
     query += ` AND (u.codigo ILIKE $${paramIndex} OR u.nombres ILIKE $${paramIndex} OR u.apellidos ILIKE $${paramIndex})`;
     params.push(`%${filtroEstudiante}%`);
     paramIndex++;
