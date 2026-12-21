@@ -459,7 +459,7 @@
               <span class="profile-label">Estado de Cuenta</span>
               <span class="profile-value">
                 <span class="badge-activo">
-                  <%= usuario.estado %>
+                  <%= usuario.estado ? 'Activo' : 'Inactivo' %>
                 </span>
               </span>
             </div>
