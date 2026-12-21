@@ -46,6 +46,25 @@ const guardarPerfil = async (req, res) => {
       });
     }
 
+    // 1b. Rangos validos comprobados en el servidor antes de escribir en la base
+    const pesoNum = parseFloat(peso);
+    const alturaNum = parseFloat(altura);
+    const diasPrevios = Array.isArray(dias) ? dias : (dias ? [dias] : []);
+    if (Number.isNaN(pesoNum) || pesoNum < 30 || pesoNum > 250) {
+      return res.render('estudiante/perfil', {
+        perfil: req.body,
+        diasSeleccionados: diasPrevios,
+        error: 'El peso debe estar entre 30 y 250 kg.'
+      });
+    }
+    if (Number.isNaN(alturaNum) || alturaNum < 1 || alturaNum > 2.5) {
+      return res.render('estudiante/perfil', {
+        perfil: req.body,
+        diasSeleccionados: diasPrevios,
+        error: 'La altura debe estar entre 1.00 y 2.50 m.'
+      });
+    }
+
     // El checkbox 'dias' puede venir como array si hay múltiples seleccionados,
     // o como string si hay uno solo, o undefined si no hay ninguno.
     let diasArray = [];
