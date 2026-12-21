@@ -159,7 +159,7 @@ const obtenerEstadisticas = async () => {
     const query = `
     SELECT
       COUNT(*) AS total,
-      COUNT(*) FILTER (WHERE estado = 'PENDIENTE')  AS pendientes,
+      COUNT(*) FILTER (WHERE estado = 'RESUELTO')   AS pendientes,
       COUNT(*) FILTER (WHERE estado = 'EN_PROCESO') AS en_proceso,
       COUNT(*) FILTER (WHERE estado = 'RESUELTO')   AS resueltas
     FROM incidencias;

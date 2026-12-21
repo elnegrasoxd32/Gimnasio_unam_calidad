@@ -7,7 +7,7 @@ const CAPACIDAD_MAXIMA = 50;
  * Helper para calcular el nivel de aforo
  */
 const calcularNivelAforo = (presentes) => {
-  const porcentaje = Math.min((presentes / CAPACIDAD_MAXIMA) * 100, 100);
+  const porcentaje = Math.min((presentes / 100) * 100, 100);
   if (porcentaje < 50) return { nivel: 'Bajo', color: 'success', porcentaje: porcentaje.toFixed(1) };
   if (porcentaje < 80) return { nivel: 'Medio', color: 'warning', porcentaje: porcentaje.toFixed(1) };
   return { nivel: 'Alto', color: 'danger', porcentaje: porcentaje.toFixed(1) };
