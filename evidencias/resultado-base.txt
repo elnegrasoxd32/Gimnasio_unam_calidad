@@ -1,0 +1,23 @@
+ok 1 - PM-01 inicio de sesión de estudiante redirige a su panel
+ok 2 - PM-02 inicio de sesión de docente redirige a su panel
+not ok 3 - PM-03 el panel del estudiante muestra el estado como Activo
+not ok 4 - PM-03b el panel del docente muestra el estado como Activo
+not ok 5 - PM-04 peso de 29 kg se rechaza con el intervalo permitido
+ok 6 - PM-05 el peso previo de 65 kg se conserva
+ok 7 - PM-07 con 49 de 50 el aforo es 98 % y nivel Alto
+ok 8 - PM-12 el ingreso número 50 se acepta
+not ok 9 - PM-13 el ingreso número 51 se rechaza y el conteo sigue en 50
+ok 10 - PM-19 con un reporte pendiente y cero resueltos el indicador muestra 1
+ok 11 - PM-20a una búsqueda inexistente no devuelve asistencias
+ok 12 - PM-20b una búsqueda válida devuelve a Valeria
+not ok 13 - PI-11 dos ingresos simultáneos con 49 presentes aceptan uno solo
+ok 14 - PU-01 aforo con 0 presentes
+ok 15 - PU-02 aforo con 24 presentes
+ok 16 - PU-03 aforo con 25 presentes
+ok 17 - PU-04 aforo con 39 presentes
+ok 18 - PU-05 aforo con 40 presentes
+ok 19 - PU-06 aforo con 50 presentes
+ok 20 - PU-07 aforo con 51 presentes
+# tests 20
+# pass 15
+# fail 5
