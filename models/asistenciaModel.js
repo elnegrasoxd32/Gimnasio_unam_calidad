@@ -1,4 +1,16 @@
 const pool = require('../config/db');
+const { CAPACIDAD_MAXIMA } = require('../config/aforo');
+
+// Se lanza cuando el gimnasio ya alcanzó su capacidad máxima.
+class CapacidadAgotadaError extends Error {
+  constructor() {
+    super(`El gimnasio alcanzó su capacidad máxima (${CAPACIDAD_MAXIMA} personas). Intenta cuando se libere una plaza.`);
+    this.name = 'CapacidadAgotadaError';
+  }
+}
+
+// Clave del bloqueo de aviso que serializa las admisiones concurrentes.
+const LOCK_ADMISION = 4242001;
 
 /**
  * Obtiene la asistencia abierta (sin fecha_salida) de un estudiante.
@@ -22,13 +34,28 @@ const obtenerAsistenciaAbierta = async (id_estudiante) => {
  * @param {string} metodo 'MANUAL' o 'QR'
  */
 const registrarIngreso = async (id_estudiante, metodo = 'MANUAL') => {
-  const query = `
-    INSERT INTO asistencias (id_estudiante, metodo) 
-    VALUES ($1, $2) 
-    RETURNING *;
-  `;
-  const { rows } = await pool.query(query, [id_estudiante, metodo]);
-  return rows[0];
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    // Un solo ingreso a la vez evalúa el conteo y escribe: evita que dos solicitudes
+    // simultáneas lean 49 y ambas inserten.
+    await client.query('SELECT pg_advisory_xact_lock($1)', [LOCK_ADMISION]);
+    const { rows: cnt } = await client.query(
+      'SELECT COUNT(*) AS presentes FROM asistencias WHERE fecha_salida IS NULL');
+    if (parseInt(cnt[0].presentes, 10) >= CAPACIDAD_MAXIMA) {
+      throw new CapacidadAgotadaError();
+    }
+    const { rows } = await client.query(
+      'INSERT INTO asistencias (id_estudiante, metodo) VALUES ($1, $2) RETURNING *;',
+      [id_estudiante, metodo]);
+    await client.query('COMMIT');
+    return rows[0];
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
 };
 
 /**
@@ -100,6 +127,7 @@ const obtenerTodasAsistencias = async (filtroEstudiante = '', filtroFecha = '') 
 };
 
 module.exports = {
+  CapacidadAgotadaError,
   obtenerAsistenciaAbierta,
   registrarIngreso,
   registrarSalida,

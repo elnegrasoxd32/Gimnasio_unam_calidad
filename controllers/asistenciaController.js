@@ -52,6 +52,9 @@ const registrarIngreso = async (req, res) => {
     await asistenciaModel.registrarIngreso(id_estudiante);
     res.redirect('/estudiante/asistencia?success=Ingreso registrado correctamente.');
   } catch (err) {
+    if (err instanceof asistenciaModel.CapacidadAgotadaError) {
+      return res.redirect('/estudiante/asistencia?error=' + encodeURIComponent(err.message));
+    }
     console.error('[asistenciaController] registrarIngreso:', err.message);
     res.redirect('/estudiante/asistencia?error=Ocurrió un error al registrar el ingreso.');
   }
@@ -162,6 +165,9 @@ const registrarAsistenciaQR = async (req, res) => {
     });
     
   } catch (err) {
+    if (err instanceof asistenciaModel.CapacidadAgotadaError) {
+      return res.redirect('/estudiante/asistencia?error=' + encodeURIComponent(err.message));
+    }
     console.error('[asistenciaController] registrarAsistenciaQR:', err.message);
     res.redirect('/estudiante/asistencia?error=Ocurrió un error interno al registrar la asistencia mediante QR.');
   }

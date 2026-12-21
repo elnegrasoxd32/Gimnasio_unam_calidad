@@ -1,7 +1,7 @@
 const aforoModel = require('../models/aforoModel');
 
-// Configuración de capacidad máxima (podría moverse a BD si hubiera tabla de configuración)
-const CAPACIDAD_MAXIMA = 50;
+// Capacidad máxima compartida con la admisión de ingresos (config/aforo.js)
+const { CAPACIDAD_MAXIMA } = require('../config/aforo');
 
 /**
  * Helper para calcular el nivel de aforo
